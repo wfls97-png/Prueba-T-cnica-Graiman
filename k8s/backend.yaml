@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: supplier-risk-backend
+  labels:
+    app: supplier-risk-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: supplier-risk-backend
+  template:
+    metadata:
+      labels:
+        app: supplier-risk-backend
+    spec:
+      containers:
+        - name: backend
+          image: supplier-risk-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: sqlite+aiosqlite:///./data/supplier_risk.db
+            - name: RESTCOUNTRIES_BASE_URL
+              value: https://api.restcountries.com
+            - name: FRANKFURTER_BASE_URL
+              value: https://api.frankfurter.dev
+            - name: WORLDBANK_BASE_URL
+              value: https://api.worldbank.org
+            - name: HTTP_TIMEOUT_SECONDS
+              value: "10.0"
+            - name: WORLDBANK_TIMEOUT_SECONDS
+              value: "25.0"
+            - name: CORS_ORIGINS
+              value: "*"
+            - name: RESTCOUNTRIES_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: supplier-risk-secrets
+                  key: RESTCOUNTRIES_API_KEY
+                  optional: false
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: supplier-risk-backend
+  labels:
+    app: supplier-risk-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: supplier-risk-backend
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000

@@ -1,0 +1,29 @@
+info:
+  name: Update Fields
+  type: http
+  seq: 10
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/supplier-risk/EC"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "notes": "Actualizado desde Bruno",
+        "capital": "Quito",
+        "score_total": 2.5
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true

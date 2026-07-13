@@ -1,0 +1,19 @@
+opencollection: "1.0.0"
+
+info:
+  name: Supplier Risk
+
+docs: |
+  Colección para probar el backend de Graiman (Panel de Riesgo de Proveedores).
+  1. Arranca el API: uvicorn en http://localhost:8000
+  2. Selecciona el environment "local"
+  3. Ejecuta los requests en orden
+
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+
+request:
+  auth: none

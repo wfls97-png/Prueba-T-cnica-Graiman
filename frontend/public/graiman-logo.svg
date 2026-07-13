@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 168" role="img" aria-label="Graiman">
+  <path fill="#008894" d="M22 84L68 34Q76 28 86 28H374Q384 28 392 34L438 84L392 134Q384 140 374 140H86Q76 140 68 134Z"/>
+  <text x="230" y="100" text-anchor="middle" fill="#fff" font-family="Georgia,'Times New Roman',serif" font-size="50" font-weight="700" letter-spacing="3.5">GRAIMAN</text>
+  <path fill="#fff" d="M148 106C172 122 208 130 240 122C258 117 272 108 282 98C268 114 246 126 220 130C188 135 162 122 148 106Z"/>
+</svg>
